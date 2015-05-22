@@ -120,23 +120,12 @@ Same as `stream.group( (x,y) => x === y )`.
 ## stream.merge(stream2)
 ```merge : (Stream a, Stream a) => Stream a```
 
-## Stream.mergeAll(...streams)
-```mergeAll : [Stream a] -> Stream a```
-
-## stream.flatten()
-```flatten : Stream (Stream a) => Stream a```
-
-## stream.flatMap(f)
-```flatMap : (Stream a, a -> Stream b) => Stream b```
-
 ## stream.zip(stream2)
 ```zip : (Stream a, Stream b) => Stream [a,b]```
 
-## stream.zipWith(stream2, f)
-```zipWith : (Stream a, Stream b, (a, b) -> c | Promise c) => Stream c```
+## stream.flatten(f)
+```flatten : ( Stream (Stream a), (Stream a, Stream a) -> Stream a ) => Stream a```
 
-## Stream.zipAll(...streams)
-```zipAll : [Stream a] => Stream [a]```
 
 ## stream.debounce(eventGen)
 ```debounce : (Stream a, () => Promise) => Stream a```
