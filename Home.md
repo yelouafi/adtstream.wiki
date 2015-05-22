@@ -111,7 +111,7 @@ Same as `stream.group( (x,y) => x === y )`.
 ## stream.any(p)
 ```any : ( Stream a, a -> aBool | Promise aBool ) -> Promise Boolean```
 
-## stream.join()
+## stream.join([sep = ', '])
 ```join : ( Stream a, a) => Promise a```
 
 ## stream.concat(stream2)
@@ -159,7 +159,7 @@ Same as `stream.group( (x,y) => x === y )`.
 ## stream.throttle(eventGen)
 ```throttle : (Stream a, () -> Promise) -> Stream a```
 
-## stream.forEach((onNext, [onError], [onComplete])
+## stream.forEach((onNext, [onError=noop], [onComplete=noop])
 ```forEach : (Stream a, a -> (), a -> (), a -> ()) -> ()```
 
 ## stream.log(prefix)
