@@ -1,3 +1,23 @@
+### API type signature
+
+The docs uses a Haskell-like syntax to denote functions type signature
+
+`f : a -> b` means `f` is a function that takes an argument of type `a` and returns a result of type `b`. `a` and `b` are considered generic types (like Generic types in Java or C++ )
+
+Multiple arguments are enclosed in parentheses  : `f : (a, b) -> b`
+
+Types union are combined with `|`: `f : a - > b | c` means `f` returns an argument either of type `b` or type `c`.
+
+`Promise a` means a Promise whose outcome is of type `a`
+`Stream a` means a Stream whose occurrences are all of type `a`  
+
+A more elaborated example `map : ( Stream a, a -> b | Promise b ) -> Stream b` means `map` is function that takes 2 arguments : 
+
+1. a Stream of `a` and  
+2. a function that takes an `a` and returns either a `b` or a Promise of `b`
+
+and returns a Stream of `b` 
+
 ### stream.map(f)
 ```map : ( Stream a, a -> b | Promise b ) -> Stream b```
 
@@ -200,4 +220,3 @@ execute `onNext` action on each occurrence, `onError` action if the stream abort
 ```log : (Stream a, String) -> ()```
 
 a debug utility method
-
