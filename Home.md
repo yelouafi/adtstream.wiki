@@ -8,10 +8,10 @@ Multiple arguments are enclosed in parentheses  : `f : (a, b) -> b`
 
 Types are combined with `|`: `f : a - > b | c` means `f` returns an argument either of type `b` or type `c`.
 
-`Promise a` means a Promise whose outcome is of type `a`
+`Promise a` means a Promise whose outcome is of type `a`  
 `Stream a` means a Stream whose occurrences are all of type `a`  
 
-A more elaborated example `map : ( Stream a, a -> b | Promise b ) -> Stream b` means `map` is function that takes 2 arguments : 
+A more elaborated example `map : ( Stream a, a -> b | Promise b ) -> Stream b` means `map` is function that takes 2 arguments: 
 
 1. a Stream of `a` and  
 2. a function that takes an `a` and returns either a `b` or a Promise of `b`
