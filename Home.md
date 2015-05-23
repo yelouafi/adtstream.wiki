@@ -93,74 +93,111 @@ returns a *stream of streams*. The nested sub-streams groups adjacent (i.e. succ
 
 Same as `stream.group( (x,y) => x === y )`.
 
-## stream.chunkBy(p)
-```chunkBy : (Stream a, a -> [Stream a, a | Promise a]) => Stream a```
-
 ## stream.reduce(f, [seed])
 ```reduce : ( Stream a, (b, a) -> b | Promise b, b | Promise b ) -> Promise b```
+
+runs an accumulator function through the occurrences using an optional start value, the result is a promise that is resolved with the final result when the stream ends. The seed value, as well as the return value of the accumulator function, can be a normal value or a promise. If the seed argument is omitted, the accumulation will try to use the first occurrence as a starting value.
+
+The resulting promise is rejected if any given promise (seed or intermediary results of the accumulation) is rejected. It is also rejected if the Stream is empty and no seed argument has been provided.
 
 ## stream.scan(f, [seed])
 ```scan : ( Stream a, (b, a) -> b | Promise b, b | Promise b ) -> Stream b```
 
+Similar to `reduce` but the result is stream whose occurrences are the intermediary results of the accumulation.
+
 ## stream.toArray()
 ```toArray : Stream a -> Promise [a]```
+
+returns a Promise that will resolve to an Array of values from the stream occurrences. The promise is rejected if the stream aborts
 
 ## stream.all(p)
 ```all : ( Stream a, a -> aBool | Promise aBool ) => Promise Boolean```
 
+returns a boolean promise reflecting if all occurrences satisfy a given predicate.
+
 ## stream.any(p)
 ```any : ( Stream a, a -> aBool | Promise aBool ) -> Promise Boolean```
+
+returns a boolean promise reflecting if any occurrences satisfy a given predicate. resolves as soon as an occurrence evaluates to true.
 
 ## stream.join([sep = ', '])
 ```join : ( Stream a, a) => Promise a```
 
+joins string occurrences by a given separator.
+
 ## stream.concat(stream2)
 ```concat : (Stream a, Stream a) -> Stream a```
+
+concatenates 2 streams, first yields occurrences from `stream` until it ends, then yields occurrences from `stream2`. If the first stream aborts the resulting stream will abort too, meaning no occurrences will be taken from `stream2`. Note if occurrences appear in the second stream while the first stream is still running, they will be postponed until it ends.
 
 ## stream.merge(stream2)
 ```merge : (Stream a, Stream a) -> Stream a```
 
+merge occurrences from 2 streams, occurrences from one or other stream will be published as soon as they appear.
+
 ## stream.zip(stream2)
 ```zip : (Stream a, Stream b) -> Stream [a,b]```
+
+returns a stream whose occurrences are pairwise from occurrences of the 2 input streams. Each pair will wait from occurrences to happen on both streams before yielding. The result stream ends (resp. aborts) as soon as one of the input streams end (resp. aborts)
 
 ## stream.relay(stream2)
 ```relay : (Stream a, Stream a) -> Stream a```
 
+yields occurrences from the first stream until a first occurrence appears on the second stream, then continue with second stream occurrences, this means no occurrences will be taken further from the first stream.
+
 ## stream.flatten(f)
 ```flatten : ( Stream (Stream a), (Stream a, Stream a) -> Stream a ) -> Stream a```
+
+flattens a 2 layered stream (a stream of streams) into a simple stream using the binary function `f`. 
 
 ## stream.concatAll()
 ```concatAll : Stream (Stream a) -> Stream a```
 
+flattens a 2 layered stream using the `concat` function. Incoming substreams will be published side by side one after another. 
+
 ## stream.mergeAll()
 ```mergeAll : Stream (Stream a) -> Stream a```
+
+flattens a 2 layered stream using the `merge` function. Each incoming stream will be merged with its predecessors which means occurrences from all incoming substreams get published as soon as they happen.
 
 ## stream.relayAll()
 ```relayAll : Stream (Stream a) -> Stream a```
 
-## stream.zipAll()
-```zipAll : Stream (Stream a) -> Stream a```
+flattens a 2 layered stream using the `relay` function. Each incoming substream take the relay from its predecessor, i.e. only occurrences from the last incoming stream get published (the result stream always switches to the latest incoming stream)
 
 ## stream.concatMap(f)
 ```concatMap : (Stream a, a -> Stream b) -> Stream a```
 
+Transforms each occurrence into a substream then flattens the result stream by the `concat` operation.
+
 ## stream.mergeMap(f)
 ```mergeMap : (Stream a, a -> Stream b) -> Stream a```
+
+Transforms each occurrence into a substream then flattens the result stream by the `merge` operation.
 
 ## stream.relayMap(f)
 ```relayMap : (Stream a, a -> Stream b) -> Stream a```
 
-## stream.zipMap(f)
-```zipMap : (Stream a, a -> Stream b) -> Stream a```
+Transforms each occurrence into a substream then flattens the result stream by the `relay` operation.
 
 ## stream.debounce(eventGen)
 ```debounce : (Stream a, () -> Promise) -> Stream a```
 
+debounces occurrences by a given event. Yields an occurrence only if it was followed by a *quite period*, i.e. no occurrences happened while waiting for the debouncing event. `eventGen` is a generator function used to generate a new debouncing event on each iteration.
+
 ## stream.throttle(eventGen)
 ```throttle : (Stream a, () -> Promise) -> Stream a```
+
+throttles occurrences by a given event. Once it yield an occurrence, skips all following occurrences until the throttling event occurs. `eventGen` is a generator function used to generate a new throttling event on each iteration.
 
 ## stream.forEach((onNext, [onError=noop], [onComplete=noop])
 ```forEach : (Stream a, a -> (), a -> (), a -> ()) -> ()```
 
+
+execute `onNext` action on each occurrence, `onError` action if the stream aborts and `onComplete` when the stream ends.
+
 ## stream.log(prefix)
 ```log : (Stream a, String) -> ()```
+
+a debug utility method
+
