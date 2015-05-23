@@ -6,7 +6,7 @@ The docs uses a Haskell-like syntax to denote functions type signature
 
 Multiple arguments are enclosed in parentheses  : `f : (a, b) -> b`
 
-Types union are combined with `|`: `f : a - > b | c` means `f` returns an argument either of type `b` or type `c`.
+Types are combined with `|`: `f : a - > b | c` means `f` returns an argument either of type `b` or type `c`.
 
 `Promise a` means a Promise whose outcome is of type `a`
 `Stream a` means a Stream whose occurrences are all of type `a`  
