@@ -125,6 +125,16 @@ The resulting promise is rejected if any given promise (seed or intermediary res
 
 Similar to `reduce` but the result is stream whose occurrences are the intermediary results of the accumulation.
 
+## stream.window(size, [min = 0])
+```window : ( Stream a, Number, Number ) -> Stream [a]```
+
+yields a sliding window, an array of `size` elements, constructed from successive occurrences. If `min` is specified then it'll not start yielding until having the minimum required of occurrences.
+
+## stream.changes([eq])
+```changes : ( Stream a, (a,a) -> aBool ) -> Stream a```
+
+Skips successive duplicates using the `eq` function for equality testing, defaulting to the `===` operator. Useful for representing mutable state and avoiding wasteful updates.
+
 ## stream.toArray()
 ```toArray : Stream a -> Promise [a]```
 
@@ -144,6 +154,16 @@ returns a boolean promise reflecting if any occurrences satisfy a given predicat
 ```join : ( Stream a, a) => Promise a```
 
 joins string occurrences by a given separator.
+
+## stream.combine(stream2, f)
+```combine : (Stream a, Stream b, (a,b) -> c ) -> Stream c```
+
+combine the latest values from the 2 input streams. On each occurrence on a stream, combine the incoming value and the value of the latest occurrence from the other stream by the function `f`. Will not start yielding until both streams have started. 
+
+## Stream.combine(streams, [f = id])
+```Stream.combine : ([Stream ai], (...ai) => b) => Stream b 
+
+Static method, like the non static `stream.combine(stream2...)` but combines more than 2 streams by an n-ary function.
 
 ## stream.concat(stream2)
 ```concat : (Stream a, Stream a) -> Stream a```
