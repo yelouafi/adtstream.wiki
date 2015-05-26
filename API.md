@@ -51,12 +51,12 @@ returns a promise holding the number of occurrences on the stream. The promise r
 ## stream.first()
 ```first : Stream a -> Promise a```
 
-returns promise holding the first occurrence of the stream. The promise resolves as soon as the first occurrence appears in the input stream. If the input stream aborts, the promise is rejected with abort error. If the input stream is empty, the promise is rejected with the string 'Empty Stream'.
+returns promise holding the first occurrence of the stream. The promise resolves as soon as the first occurrence appears in the input stream. If the input stream aborts, the promise is rejected with the abort error. If the input stream is empty, the promise is rejected with the string 'Empty Stream'.
 
 ## stream.last()
 ```last : Stream a -> Promise a```
 
-returns promise holding the last occurrence of the stream. The promise resolves as soon as the stream ends (which maybe later than the last occurrence). If the input stream aborts, the promise is rejected with abort error. If the input stream is empty, the promise is rejected with the string 'Empty Stream'.
+returns promise holding the last occurrence of the stream. The promise resolves as soon as the stream ends (which maybe later than the last occurrence). If the input stream aborts, the promise is rejected with the abort error. If the input stream is empty, the promise is rejected with the string 'Empty Stream'.
 
 ## stream.at(index)
 ```at : ( Stream a, Number ) -> Promise a```
@@ -83,7 +83,7 @@ Takes occurrences from the input stream until `promise` completes. If `promise` 
 
 skips at most the first `n` occurrences from the input stream. In case of the input stream ends (resp. aborts) too soon (i.e. before reaching `n` occurrences) then the output stream will be empty (resp. aborts without any occurrence).
 
-## stream.takeWhile(p)
+## stream.skipWhile(p)
 ```skipWhile : (Stream a, a -> aBool | Promise aBool) -> Stream a```
 
 Skips the first occurrences that satisfies the predicate `p`. If `p` returns a promise then the same rules mentioned in `filter` and `takeWhile` applies. 
