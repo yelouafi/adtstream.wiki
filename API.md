@@ -155,15 +155,21 @@ returns a boolean promise reflecting if any occurrences satisfy a given predicat
 
 joins string occurrences by a given separator.
 
-## stream.combine(stream2, f)
-```combine : (Stream a, Stream b, (a,b) -> c ) -> Stream c```
+## stream.combineWith(stream2, f)
+```combineWith : (Stream a, Stream b, (a,b) -> c ) -> Stream c```
 
 combine the latest values from the 2 input streams. On each occurrence on a stream, combine the incoming value and the value of the latest occurrence from the other stream by the function `f`. Will not start yielding until both streams have started. 
 
-## Stream.combine(streams, [f = id])
-```Stream.combine : ([Stream ai], (...ai) => b) => Stream b 
+## stream.combine(stream2)
+```combine : (Stream a, Stream b) -> Stream [a,b]```
 
-Static method, like the non static `stream.combine(stream2...)` but combines more than 2 streams by an n-ary function.
+Like combine but yields a combined pair of occurrences instead of applying a function.  
+This is like `stream.combineWith(s2, (x,y) => [x,y])`
+
+## Stream.combine(...streams)
+```Stream.combine : [Stream a] => Stream [a]```
+
+Static method, like the non static `stream.combine(stream2...)` but combines multiple streams.
 
 ## stream.concat(stream2)
 ```concat : (Stream a, Stream a) -> Stream a```
@@ -175,10 +181,21 @@ concatenates 2 streams, first yields occurrences from `stream` until it ends, th
 
 merge occurrences from 2 streams, occurrences from one or other stream will be published as soon as they appear.
 
+## stream.zipWith(stream2, f)
+```zipWith : (Stream a, Stream b, (a,b) -> c) -> Stream c```
+
+Combines occurrences pairwise from the 2 input streams and applies f to each pair. Unlike `combine`, each pair will wait from occurrences to happen on both streams before yielding. The result stream ends (resp. aborts) as soon as one of the input streams end (resp. aborts)
+
 ## stream.zip(stream2)
 ```zip : (Stream a, Stream b) -> Stream [a,b]```
 
-returns a stream whose occurrences are pairwise from occurrences of the 2 input streams. Each pair will wait from occurrences to happen on both streams before yielding. The result stream ends (resp. aborts) as soon as one of the input streams end (resp. aborts)
+Like `zipWith` but yields a zipped pair of occurrences without applying a function.  
+This is like `stream.zipWith(stream2, (x,y) => [x,y])`
+
+## Stream.zip(...streams)
+```Stream.combine : [Stream a] => Stream [a]```
+
+Static method, like the non static `stream.zip(stream2...)` but zips multiple streams.
 
 ## stream.relay(stream2)
 ```relay : (Stream a, Stream a) -> Stream a```
