@@ -191,9 +191,16 @@ Same as `stream.group( (x,y) => x === y )`.
 ## stream.reduce(f, [seed])
 ```reduce : ( Stream a, (b, a) -> b | Promise b, b | Promise b ) -> Promise b```
 
-runs an accumulator function through the occurrences using an optional start value, the result is a promise that is resolved with the final result when the stream ends. The seed value, as well as the return value of the accumulator function, can be a normal value or a promise. If the seed argument is omitted, the accumulation will try to use the first occurrence as a starting value.
+runs an accumulator function through the occurrences using an optional start value. On each occurrence, combine the incoming value with the seed, then use the resulting value as a seed for the next occurrence. The result is a promise that is resolved with the final result when the stream ends. This function can also be named *reduceLeft* because it run the accumulation from left to right, which in the Stream terminology means from the first occurrence to the last one.
 
-The resulting promise is rejected if any given promise (seed or intermediary results of the accumulation) is rejected. It is also rejected if the Stream is empty and no seed argument has been provided.
+The seed value, as well as the return value of the accumulator function, can be a normal value or a promise. If the seed argument is omitted, the accumulation will try to use the first occurrence as a starting value.
+
+The resulting promise is resolved as soon as the last generated promise returned by the accumulator function is resolved. It is rejected as soon as any preceding promise (seed or intermediary results of the accumulation) is rejected. It is also rejected if the Stream is empty and no seed argument has been provided.
+
+## stream.reduceRight(f, [seed])
+```reduceRight: ( Stream a, (a, b) -> b | Promise b, b | Promise b ) -> Promise b```
+
+Like `reduce` but runs the accumulation backwards or *from the right to the left*, i.e. the `seed` value is combined with the last occurrence then result is used as a seed with the precedent occurrence.
 
 ## stream.scan(f, [seed])
 ```scan : ( Stream a, (b, a) -> b | Promise b, b | Promise b ) -> Stream b```
