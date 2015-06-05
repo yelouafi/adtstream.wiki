@@ -1,4 +1,8 @@
-### API type signature
+- [API Type signature](##api-type-signature)
+- [Factory methods](##factory-methods)
+- [Stream methods](##stream-methods)
+
+## API type signature
 
 The docs uses a Haskell-like syntax to denote functions type signature
 
@@ -18,6 +22,78 @@ A more elaborated example `map : ( Stream a, a -> b | Promise b ) -> Stream b` m
 
 and returns a Stream of `b` 
 
+##Factory methods
+### Stream.array(array)
+```Stream.array : [a] -> Stream a```
+
+creates a Stream from a JavaScript Array. Ends after yielding all array elements.
+
+### Stream.seq(array, delay, interval)
+```Stream.seq : ([a], Number, Number) -> Stream a```
+
+Yields elements from `array`. The first element will occur after `delay`, and the rest of elements will occur at each `interval`. Ends after yielding all array elements.
+
+### Stream.range(min, max, delay, interval)
+```range : (Number, Number, Number, Number) -> Stream Number```
+
+Like `Stream.seq` but yields a sequence of numbers from `min` to `max` included.
+
+### Stream.occs(occurrences)
+```Stream.occs : ([(a, Number)]) -> Stream a```
+
+Each element in the `occurrences` array is a pair of (value, delay), the resulting Stream will yield, for each element, `value` after `delay`. Note that times in the array are assumed to be monotonically increasing.
+
+### Stream.timer(interval, count)
+```Stream.timer : (Number, count) -> Stream Number```
+
+### Stream.bind(subscribe, unsubscribe, untilP)
+```Stream.bind: (subscribe a, unsubscribe a, Promise a) -> Stream a```  
+```listener a : a -> ()```  
+```subscribe a : listener a -> unsubscribe a | ()```  
+```unsubscribe a : listener a -> ()```  
+
+A generic function to create a Stream from an arbitrary event source. The function operates as follow:  
+1- When called it'll call `subscribe(listener)` (`listener` is the internal callback used to bind events from the event source to occurrences on the result Stream).  
+2- if `unsubscribe` arguments is provided, then i'll be used later (see 3) to unbind from the event source. If not provided, the function will try to use the return value of `subscribe` to unsubscribe. If `subscribe` return value is undefined (ie `()`) then `unsubscribe` will be assigned a *noop* function (` _ => () `).  
+3- Once the `untilP` promise resolves, the function will unbind the event source by calling `unsubscribe` giving it the `listener` registered in (1) as argument. If `untilP` is rejected, then the result Stream will abort the rejection reason of the promise.
+
+For example, here is how you bind a Node event, note how the `unsubscribe` function is explicitly provided  (because `emitter.on()` doesnt't return its own un-subscription function ).
+
+```javascript
+Stream.fromEmitter = function (emitter, event, untilP) {
+  return Stream.bind(
+    listener => emitter.on(event, listener),
+    listener => emitter.removeListener(event, listener),
+    untilP
+  );
+};
+```
+
+### Stream.fromDomEvent(target, event, untilP) (alias `adts.$on()`)
+```Stream.fromDomEvent: (EventTraget, String, Promise) -> Stream anEvent```  
+
+### Stream.fromEmitter(emitter, event, untilP) 
+```Stream.fromEmitter: (events.EventEmitter, String, Promise) -> Stream anEvent```  
+
+Creates a Stream from a Node event. Ends when `untilP` is resolved. Aborts when `untilP` is rejected.
+
+### Stream.fromReadable(readable)
+```Stream.fromReadable : (stream.Readable, String, Promise) -> Stream anEvent```  
+
+Creates a Stream from a Node readable stream. The result Stream Yields all `data` events, ends on an `end` Event and aborts on an `error` event.
+
+### Stream.seconds(max)
+```Stream.seconds: (max) -> Stream Number```
+
+Creates a Stream from a DOM event. Ends when `untilP` is resolved. Aborts when `untilP` is rejected.
+
+### Stream.seconds(max)
+```Stream.seconds: (max) -> Stream Number```
+
+creates a Stream that yields the number of seconds elapsed since the stream creation (i.e. yields 0, then 1 ...).  
+Ends after yielding `max` times.
+
+##Stream methods
 ### stream.map(f)
 ```map : ( Stream a, a -> b | Promise b ) -> Stream b```
 
