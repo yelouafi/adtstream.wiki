@@ -1,8 +1,8 @@
-- [API Type signature](##api-type-signature)
-- [Factory methods](##factory-methods)
-- [Stream methods](##stream-methods)
+- [API Type signature](#api-type-signature)
+- [Factory methods](#factory-methods)
+- [Stream methods](#stream-methods)
 
-## API type signature
+#API type signature
 
 The docs uses a Haskell-like syntax to denote functions type signature
 
@@ -22,7 +22,7 @@ A more elaborated example `map : ( Stream a, a -> b | Promise b ) -> Stream b` m
 
 and returns a Stream of `b` 
 
-##Factory methods
+#Factory methods
 ### Stream.array(array)
 ```Stream.array : [a] -> Stream a```
 
@@ -93,7 +93,7 @@ Creates a Stream from a DOM event. Ends when `untilP` is resolved. Aborts when `
 creates a Stream that yields the number of seconds elapsed since the stream creation (i.e. yields 0, then 1 ...).  
 Ends after yielding `max` times.
 
-##Stream methods
+#Stream methods
 ### stream.map(f)
 ```map : ( Stream a, a -> b | Promise b ) -> Stream b```
 
