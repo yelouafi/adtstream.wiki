@@ -79,7 +79,7 @@ Creates a Stream from a Node event. Ends when `untilP` is resolved. Aborts when 
 ### Stream.fromReadable(readable)
 ```Stream.fromReadable : (stream.Readable, String, Promise) -> Stream anEvent```  
 
-Creates a Stream from a Node readable stream. The result Stream Yields all `data` events, ends on an `end` Event and aborts on an `error` event.
+Creates a Stream from a Node readable stream. The result Stream Yields all `data` events, ends on the `end` Event and aborts on the first `error` event.
 
 ### Stream.timer(interval, count)
 ```Stream.timer : (Number, count) -> Stream Number```
